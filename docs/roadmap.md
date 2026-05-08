@@ -16,10 +16,11 @@
 - ✅ 녹음 → 파일 저장 → 재생 성공
 - 수동 확인: [qa/m1.md](qa/m1.md)
 
-### M2. DSP 기초 + 단위 테스트 (2일)
+### M2. DSP 기초 + 단위 테스트 (2일) ✅
 - `core/dsp/`: window(Hann), stft(1024/256), cepstrum, autocorr
 - 사인파 단위 테스트
 - ✅ `flutter test` 통과
+- 검증: [qa/m2.md](qa/m2.md)
 
 ### M3. 피치 추출 (1.5일)
 - `core/pitch/pyin.dart` (raw YIN 우선)
