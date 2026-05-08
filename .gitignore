@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Editors
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+
+# Env / secrets
+.env
+.env.local
+
+# Build artifacts (also ignored within voice_lab/.gitignore)
+voice_lab/.dart_tool/
+voice_lab/build/
+voice_lab/.flutter-plugins
+voice_lab/.flutter-plugins-dependencies
+voice_lab/.metadata
+voice_lab/macos/Pods/
+voice_lab/macos/Flutter/ephemeral/
