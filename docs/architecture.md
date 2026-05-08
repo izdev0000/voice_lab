@@ -16,6 +16,14 @@
 
 플랫폼: **macOS desktop 우선**. 코드 그대로 iOS/Android 이식 가능.
 
+## i18n (설계 only, 활성화는 P2+)
+
+- 스택: `flutter_localizations` + `intl` + ARB
+- 베이스라인: **English** (`lib/l10n/app_en.arb`가 template)
+- 지원: `en` / `ko` / `ja`
+- 코드 신규 문자열은 가능하면 **영어로** 작성 (현재 record 화면의 한국어 문자열은 임시 placeholder)
+- 상세: [decisions/0006-i18n-design.md](decisions/0006-i18n-design.md)
+
 ## 안 쓰는 것
 
 - 백엔드 / 서버 / Firebase / 계정 (온디바이스 처리)
@@ -25,27 +33,53 @@
 
 ## 폴더
 
+목표 구조 (P0 종료 시점). ✓는 현재 존재, 나머지는 마일스톤별 추가 예정.
+
 ```
 lib/
+  main.dart                   ✓
+  app.dart                    ✓
   core/                       # 순수 Dart, Flutter 의존 없음. 단위 테스트 대상
-    dsp/                      # FFT, cepstrum, autocorrelation, window
-    metrics/                  # cpp, h1h2, spectral_tilt, hnr
-    pitch/                    # pyin
-    classifier/               # mechanism_classifier, thresholds
-    commentary/               # request_builder, score_bucketizer
+    models/                   ✓ Exercise, Pitch enum
+    dsp/                      ✓ M2: window, stft, cepstrum, autocorr
+    pitch/                    # M3: pyin
+    metrics/                  # M4: cpp, h1h2, spectral_tilt, hnr
+    classifier/               # M5: thresholds, mechanism_classifier
+    commentary/               # M7: request_builder, score_bucketizer
   data/                       # I/O. Flutter 의존 OK
-    db/                       # drift schema
-    audio/                    # WAV io
-    llm/                      # claude_client, commentary_cache
+    audio/                    ✓ wav_writer, tone_generator, recorder
+    storage/                  ✓ paths
+    db/                       # M6: drift schema
+    llm/                      # M7: claude_client, commentary_cache
   features/                   # UI + Riverpod provider. core/data만 호출
-    record/
-    analysis/
-    heatmap/
-    trends/
-  app.dart
+    record/                   ✓ record_screen, record_controller
+    analysis/                 # M8
+    heatmap/                  # M9
+    trends/                   # M10
 ```
 
 의존 방향: **features → data → core** (역방향 금지).
+
+## 화면 = `lib/features/<name>/` 한 폴더
+
+규칙:
+- `<name>_screen.dart` — 진입 위젯 (라우트가 가리키는 것). `ConsumerWidget` 또는 `ConsumerStatefulWidget`
+- `<name>_controller.dart` — Riverpod `Notifier` (상태 + 액션)
+- `widgets/` 서브폴더 — 그 화면 전용 작은 위젯들 (재사용 X)
+- **다른 화면 폴더를 import 금지**. 화면 간 데이터는 `data/`(저장된 사실) 또는 `core/`(모델/순수 함수) 거쳐야 함
+
+라우팅은 `lib/app.dart`의 GoRouter config에 일원화:
+```dart
+GoRoute(path: '/record', builder: (_, _) => const RecordScreen()),
+```
+
+P0 화면 4개:
+| 경로 | 폴더 | 마일스톤 |
+|---|---|---|
+| `/record` | `features/record/` | M1 ✓ |
+| `/analysis/:sessionId` | `features/analysis/` | M8 |
+| `/heatmap` | `features/heatmap/` | M9 |
+| `/trends` | `features/trends/` | M10 |
 
 ## 데이터 흐름
 

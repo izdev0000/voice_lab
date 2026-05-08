@@ -6,7 +6,8 @@
 
 - **왜/무엇**: [docs/product.md](docs/product.md)
 - **어떻게**: [docs/architecture.md](docs/architecture.md)
-- **언제**: [docs/roadmap.md](docs/roadmap.md)
+- **언제**: [docs/roadmap.md](docs/roadmap.md) — 마일스톤 진행
+- **릴리스까지**: [docs/release_checklist.md](docs/release_checklist.md) — 전수 작업 트랙
 - **구현 디테일**:
   - [docs/specs/classifier.md](docs/specs/classifier.md) — 임계값 + 메커니즘 분류 로직
   - [docs/specs/exercises.md](docs/specs/exercises.md) — 운동 프로토콜 + 운동별 score
